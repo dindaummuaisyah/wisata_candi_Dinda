@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../data/candi_data.dart';
-import '../models/candi.dart';
+import '../data/candi_data.dart' hide Candi;
+import '../models/candi.dart' as model;
 import '../widgets/item_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
         itemCount: candiList.length,
         itemBuilder: (context, index) {
           // TODO: 3. Buat ItemCard sebagai return value dari GridView.builder
-          Candi candi = candiList[index];
+          model.Candi candi = candiList[index];
           return ItemCard(candi: candi);
         },
       ),

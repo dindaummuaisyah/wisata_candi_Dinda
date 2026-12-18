@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../data/candi_data.dart';
-import '../models/candi.dart';
+import 'package:wisata_candi/data/candi_data.dart';
+import '../models/candi.dart'as model;
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -11,7 +11,7 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   // TODO: 1. Deklarasikan variabel yang dibutuhkan
-  List<Candi> _filteredCandis = [];
+  List<model.Candi> _filteredCandis = [];
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
 

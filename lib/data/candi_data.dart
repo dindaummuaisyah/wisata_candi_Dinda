@@ -1,3 +1,5 @@
+import '../models/candi.dart';
+
 var candiList = [
   Candi(
     name: 'Candi Borobudur',
@@ -160,5 +162,3 @@ var candiList = [
     isFavorite: false,
   ),
 ];
-
-Candi({required String name, required String location, required String description, required String built, required String type, required String imageAsset, required List<String> imageUrls, required bool isFavorite}) {}
