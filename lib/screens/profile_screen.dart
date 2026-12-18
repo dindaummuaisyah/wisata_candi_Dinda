@@ -57,7 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 'Image Source',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
-            )
+            ),
             ListTile(
               leading: const Icon(Icons.photo_library),
               title: const Text('Gallery'),
@@ -65,7 +65,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Navigator.of(context).pop();
                 _pickImage(ImageSource.gallery);
               }
-            )
+            ),
             ListTile(
               leading: const Icon(Icons.photo_camera),
               title: const Text('Camera'),
@@ -119,7 +119,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         if (isSignedIn)
                           IconButton(
-                            onPressed: _pickImage,
+                            onPressed: _showPicker,
                             icon: Icon(
                               Icons.camera_alt,
                               color: Colors.deepPurple[50],
