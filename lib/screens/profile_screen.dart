@@ -33,8 +33,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     });
   }
 
-  Future <void> _pickImage() async {
-    final pickedFile = await _imagePicker.pickImage(source: ImageSource.gallery);
+  Future <void> _pickImage(ImageSource source) async {
+    final pickedFile = await _imagePicker.pickImage(source: source);
     if (pickedFile != null) {
       setState(() {
         profileImagePath = pickedFile.path;
@@ -43,6 +43,41 @@ class _ProfileScreenState extends State<ProfileScreen> {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       await prefs.setString('profileImagePath', pickedFile.path);
     }
+  }
+
+  void _showPicker() {
+    showModalBottomSheet(
+      context: context, 
+      builder: (BuildContext context) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const ListTile(
+              title: Text(
+                'Image Source',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            )
+            ListTile(
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
+              onTap: () {
+                Navigator.of(context).pop();
+                _pickImage(ImageSource.gallery);
+              }
+            )
+            ListTile(
+              leading: const Icon(Icons.photo_camera),
+              title: const Text('Camera'),
+              onTap: () {
+                Navigator.of(context).pop();
+                _pickImage(ImageSource.camera);
+              },
+            ),
+          ],
+        );
+      },
+    );
   }
 
   @override
